@@ -510,12 +510,10 @@ fbq('track', 'PageView');
         <div class="field">
           <label for="qty" data-i18n="f_qty">Quantité</label>
           <select id="qty">
-            <option value="1.5" selected>1.5 kg (1 carton)</option>
-            <option value="3">3 kg (2 cartons)</option>
-            <option value="4.5">4.5 kg (3 cartons)</option>
-            <option value="6">6 kg (4 cartons)</option>
-            <option value="7.5">7.5 kg (5 cartons)</option>
-            <option value="9">9 kg (6 cartons)</option>
+            <option value="1.5" selected>1.5 kg — 139 DH (livraison incluse)</option>
+            <option value="3">3 kg — 177 DH | Livraison gratuite</option>
+            <option value="6">6 kg — 354 DH | Livraison gratuite</option>
+            <option value="9">9 kg — 531 DH | Livraison gratuite</option>
           </select>
         </div>
       </div>
@@ -529,7 +527,7 @@ fbq('track', 'PageView');
       </div>
       <div class="total-box" id="totalBox">
         <span class="total-label" data-i18n="f_total">Total à payer :</span>
-        <span class="total-value" id="totalValue">299 DH</span>
+        <span class="total-value" id="totalValue">139 DH</span>
         <span class="total-detail" id="totalDetail">1 kg × 299 DH/kg</span>
         <span class="total-save" id="totalSave" hidden></span>
         <span class="total-deliv" data-i18n="f_deliv">🚚 Livraison gratuite dès 3 kg, partout au Maroc</span>
@@ -659,7 +657,7 @@ fr:{
 },
 ar:{
   up_t:"وزيدو أزيزا مع طلبيتكم؟",up_p:"أندر تمرة في المغرب — الحصاد نهاية شتنبر. 90% محجوزة.",up_b1:"أزيزا — الجودة الأولى",up_b2:"أزيزا — بريميوم",
-  topbar:"🚚 التوصيل مجاني ابتداءً من 2 كغ — الدفع عند الاستلام",
+  topbar:"🚚 التوصيل مجاني ابتداءً من 3 كغ — الدفع عند الاستلام",
   nav_figuig:"فيجيج",nav_products:"تمورنا",nav_why:"لماذا أزيزا؟",nav_order:"احجز أزيزا",
   hero_badge:"✦ من واحات فيجيج مباشرة",
   hero_title:'تمور <span class="gold">أزيزا</span><br>أغلى تمر في المغرب…<br>وتستاهل.',
@@ -668,7 +666,7 @@ ar:{
   s1_t:"0 معالجة",s1_s:"بدون مبيدات، بدون مواد كيميائية",
   s2_t:"من فيجيج مباشرة",s2_s:"من الواحة إلى باب منزلك",
   s3_t:"الدفع عند الاستلام",s3_s:"ادفع فقط عند الاستلام",
-  s4_t:"توصيل مجاني ابتداءً من 2 كغ",s4_s:"في جميع أنحاء المغرب 🇲🇦",
+  s4_t:"توصيل مجاني ابتداءً من 3 كغ",s4_s:"في جميع أنحاء المغرب 🇲🇦",
   zero_small:"معالجة",
   zero_title:"جميع تمور فيجيج دون استثناء",
   zero_p:'<span class="hl">صفر معالجة، صفر مبيدات.</span> يمكنك قطف التمرة من النخلة وأكلها مباشرة — هذا هو الطبيعي الحقيقي. من النخيل إلى مائدتك، لا شيء سوى الشمس وماء الواحة وعمل الأيدي.',
@@ -733,7 +731,7 @@ ar:{
   f_phone:"رقم الهاتف",f_product:"المنتج",
   opt1:"أزيزا — الجودة الأولى",
   f_detail:"{qty} كغ × {rate} درهم/كغ",
-  f_deliv:"🚚 التوصيل مجاني ابتداءً من 2 كغ، في جميع أنحاء المغرب",
+  f_deliv:"🚚 التوصيل مجاني ابتداءً من 3 كغ، في جميع أنحاء المغرب",
   opt2:"أزيزا — الجودة الثانية بريميوم",
   opt3:"بوفكوس — 79 درهم/كيلو",
   opt4:"العصيان",
@@ -741,7 +739,7 @@ ar:{
   opt6:"مجهول بريميوم حجم كبير",
   f_qty:"الكمية",f_city:"المدينة",f_city_ph:"مثال: الدار البيضاء",f_addr:"عنوان التوصيل",f_addr_ph:"مثال: حي الرياض، شارع 12، رقم 5",
   f_submit:"✅ أكّد — الدفع عند الاستلام",
-  f_note:"🚚 التوصيل مجاني ابتداءً من 2 كغ • نتصل بك قبل الإرسال",
+  f_note:"🚚 التوصيل مجاني ابتداءً من 3 كغ • نتصل بك قبل الإرسال",
   footer_p1:"تمور أصيلة من واحات فيجيج 🇲🇦 — من الواحة إلى باب منزلك",
   footer_p2:"© 2026 Tiyni Gold — جميع الحقوق محفوظة",
   alert:"شكراً {name}! 🌴\nتوصلنا بحجزك، سنتصل بك قريباً للتأكيد.\nالدفع عند الاستلام.",
@@ -1014,19 +1012,22 @@ document.querySelectorAll('.calc').forEach(calc=>{
 const prodSel=document.getElementById('product'),qtySel=document.getElementById('qty'),
       totalValueEl=document.getElementById('totalValue'),totalSaveEl=document.getElementById('totalSave');
 function orderTotal(){
-  const o=prodSel.options[prodSel.selectedIndex];
-  const base=parseFloat(o.dataset.base),bulk=parseFloat(o.dataset.bulk),qty=parseFloat(qtySel.value);
-  const rate=(bulk<base&&qty>=2)?bulk:base;
-  const subtotal=rate*qty;
-  const delivery=(qty<3)?50.5:0;
-  return {total:subtotal+delivery,saved:(base*qty)-(rate*qty),qty,rate,delivery};
+  const qty=qtySel.value;
+  const totals={'1.5':139,'3':177,'6':354,'9':531};
+  const rates={'1.5':59,'3':59,'6':59,'9':59};
+  const total=totals[qty]||0;
+  return {total:total,saved:0,qty:qty,rate:rates[qty]||0,delivery:0};
 }
 function renderTotal(){
   const t=orderTotal();
-  totalValueEl.textContent=(t.total%1===0?Math.round(t.total):t.total.toFixed(1))+' DH';
-  const detail=(T[curLang].f_detail||'{qty} kg × {rate} DH/kg').replace('{qty}',t.qty).replace('{rate}',t.rate);
-  const delivText=(t.delivery>0)?' + '+t.delivery+' DH livraison':' — Livraison gratuite';
-  document.getElementById('totalDetail').textContent=detail+delivText;
+  totalValueEl.textContent=t.total+' DH';
+  let detail='';
+  if(t.qty==='1.5'){
+    detail='1.5 kg — livraison incluse';
+  }else{
+    detail=(T[curLang].f_detail||'{qty} kg × {rate} DH/kg').replace('{qty}',t.qty).replace('{rate}',t.rate)+' — Livraison gratuite';
+  }
+  document.getElementById('totalDetail').textContent=detail;
   totalSaveEl.hidden=true;
 }
 prodSel.addEventListener('change',renderTotal);

@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
-<title>Dattes Assiane (العصيان) de Figuig — 89 DH/kg | Tiyni Gold</title>
-<meta name="description" content="Dattes Assiane fraîches de Figuig, 89 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<title>Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold</title>
+<meta name="description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta name="keywords" content="assiane, العصيان, تمر العصيان, dattes assiane figuig, assiane prix, acheter assiane, tiyni gold, dattes figuig">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://reservation.tiynigold.com/assiane.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiyni Gold">
-<meta property="og:title" content="Dattes Assiane (العصيان) de Figuig — 89 DH/kg | Tiyni Gold">
-<meta property="og:description" content="Dattes Assiane fraîches de Figuig, 89 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<meta property="og:title" content="Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold">
+<meta property="og:description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta property="og:url" content="https://reservation.tiynigold.com/assiane.html">
 <meta property="og:image" content="https://reservation.tiynigold.com/images/og_assiane.jpg?v=4">
 <meta property="og:locale" content="fr_MA">
 <meta property="og:locale:alternate" content="ar_MA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dattes Assiane (العصيان) de Figuig — 89 DH/kg | Tiyni Gold">
-<meta name="twitter:description" content="Dattes Assiane fraîches de Figuig, 89 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<meta name="twitter:title" content="Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold">
+<meta name="twitter:description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta name="twitter:image" content="https://reservation.tiynigold.com/images/og_assiane.jpg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -427,7 +427,7 @@ fbq('track', 'PageView');
   ttq.page();
   var tiyniProducts={
     'aziza.html':{name:'Dattes Aziza',id:'aziza-001',value:250},
-    'assiane.html':{name:'Dattes Assiane',id:'assiane-001',value:89},
+    'assiane.html':{name:'Dattes Assiane',id:'assiane-001',value:59},
     'majhoul.html':{name:'Dattes Majhoul',id:'majhoul-001',value:169}
   };
   var tiyniFile=location.pathname.split('/').pop()||'index.html';
@@ -504,7 +504,7 @@ fbq('track', 'PageView');
         <div class="field">
           <label for="product" data-i18n="f_product">Produit</label>
           <select id="product">
-            <option data-i18n="opt4" selected data-base="89" data-bulk="89">Assiane</option>
+            <option data-i18n="opt4" selected data-base="59" data-bulk="59">Assiane</option>
           </select>
         </div>
         <div class="field">
@@ -1018,12 +1018,12 @@ function orderTotal(){
   const base=parseFloat(o.dataset.base),bulk=parseFloat(o.dataset.bulk),qty=parseFloat(qtySel.value);
   const rate=(bulk<base&&qty>=2)?bulk:base;
   const subtotal=rate*qty;
-  const delivery=(qty<3)?37:0;
+  const delivery=(qty<3)?50.5:0;
   return {total:subtotal+delivery,saved:(base*qty)-(rate*qty),qty,rate,delivery};
 }
 function renderTotal(){
   const t=orderTotal();
-  totalValueEl.textContent=Math.round(t.total)+' DH';
+  totalValueEl.textContent=(t.total%1===0?Math.round(t.total):t.total.toFixed(1))+' DH';
   const detail=(T[curLang].f_detail||'{qty} kg × {rate} DH/kg').replace('{qty}',t.qty).replace('{rate}',t.rate);
   const delivText=(t.delivery>0)?' + '+t.delivery+' DH livraison':' — Livraison gratuite';
   document.getElementById('totalDetail').textContent=detail+delivText;

@@ -350,6 +350,8 @@ input,select{
 }
 input:focus,select:focus{outline:none;border-color:var(--gold)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qty-highlight select{border:2px solid var(--gold);background:#1a1208;font-weight:700;font-size:1.05rem}
+.qty-highlight label{color:var(--gold);font-size:1.02rem}
 .order-btn{width:100%;padding:16px;font-size:1.15rem;margin-top:8px}
 .cod-note{text-align:center;color:var(--green);font-size:.92rem;margin-top:14px;font-weight:500}
 .total-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:rgba(212,175,55,.1);border:1.5px solid var(--gold);border-radius:12px;padding:14px 18px;margin:18px 0 4px}
@@ -503,7 +505,7 @@ fbq('track', 'PageView');
         <label for="phone" data-i18n="f_phone">Numéro de téléphone</label>
         <input type="tel" id="phone" placeholder="06 XX XX XX XX" required>
       </div>
-      <div class="row2">
+      <div class="row2" style="grid-template-columns:1fr">
         <div class="field">
           <label for="product" data-i18n="f_product">Produit</label>
           <select id="product">
@@ -511,7 +513,7 @@ fbq('track', 'PageView');
             <option data-i18n="opt2" data-tier="2" data-premium="1">Aziza 2ème qualité premium</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field qty-highlight">
           <label for="qty" data-i18n="f_qty">Quantité</label>
           <select id="qty">
             <option value="1" selected>1 kg — 300 DH (livraison incluse)</option>

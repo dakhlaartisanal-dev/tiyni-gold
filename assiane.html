@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
-<title>Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold</title>
-<meta name="description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<title>Dattes Assiane (العصيان) de Figuig — dès 139 DH | Tiyni Gold</title>
+<meta name="description" content="Dattes Assiane fraîches de Figuig — 1.5 kg = 139 DH livraison incluse, 3 kg = 229 DH, 6 kg = 399 DH. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta name="keywords" content="assiane, العصيان, تمر العصيان, dattes assiane figuig, assiane prix, acheter assiane, tiyni gold, dattes figuig">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://reservation.tiynigold.com/assiane.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiyni Gold">
-<meta property="og:title" content="Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold">
-<meta property="og:description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<meta property="og:title" content="Dattes Assiane (العصيان) de Figuig — dès 139 DH | Tiyni Gold">
+<meta property="og:description" content="Dattes Assiane fraîches de Figuig — 1.5 kg = 139 DH livraison incluse, 3 kg = 229 DH, 6 kg = 399 DH. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta property="og:url" content="https://reservation.tiynigold.com/assiane.html">
 <meta property="og:image" content="https://reservation.tiynigold.com/images/og_assiane.jpg?v=4">
 <meta property="og:locale" content="fr_MA">
 <meta property="og:locale:alternate" content="ar_MA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dattes Assiane (العصيان) de Figuig — 59 DH/kg | Tiyni Gold">
-<meta name="twitter:description" content="Dattes Assiane fraîches de Figuig, 59 DH/kg. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
+<meta name="twitter:title" content="Dattes Assiane (العصيان) de Figuig — dès 139 DH | Tiyni Gold">
+<meta name="twitter:description" content="Dattes Assiane fraîches de Figuig — 1.5 kg = 139 DH livraison incluse, 3 kg = 229 DH, 6 kg = 399 DH. 100% naturelles, jamais au frigo, de nos palmeraies. Réservation en ligne, paiement à la livraison partout au Maroc. العصيان فيجيك.">
 <meta name="twitter:image" content="https://reservation.tiynigold.com/images/og_assiane.jpg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -429,7 +429,7 @@ fbq('track', 'PageView');
   ttq.page();
   var tiyniProducts={
     'aziza.html':{name:'Dattes Aziza',id:'aziza-001',value:250},
-    'assiane.html':{name:'Dattes Assiane',id:'assiane-001',value:59},
+    'assiane.html':{name:'Dattes Assiane',id:'assiane-001',value:139},
     'majhoul.html':{name:'Dattes Majhoul',id:'majhoul-001',value:169}
   };
   var tiyniFile=location.pathname.split('/').pop()||'index.html';
@@ -513,9 +513,8 @@ fbq('track', 'PageView');
           <label for="qty" data-i18n="f_qty">Quantité</label>
           <select id="qty">
             <option value="1.5" selected>1.5 kg — 139 DH (livraison incluse)</option>
-            <option value="3">3 kg — 177 DH | Livraison gratuite</option>
-            <option value="6">6 kg — 354 DH | Livraison gratuite</option>
-            <option value="9">9 kg — 531 DH | Livraison gratuite</option>
+            <option value="3">3 kg — 229 DH | Livraison gratuite</option>
+            <option value="6">6 kg — 399 DH | Livraison gratuite</option>
           </select>
         </div>
       </div>
@@ -1015,10 +1014,9 @@ const prodSel=document.getElementById('product'),qtySel=document.getElementById(
       totalValueEl=document.getElementById('totalValue'),totalSaveEl=document.getElementById('totalSave');
 function orderTotal(){
   const qty=qtySel.value;
-  const totals={'1.5':139,'3':177,'6':354,'9':531};
-  const rates={'1.5':59,'3':59,'6':59,'9':59};
+  const totals={'1.5':139,'3':229,'6':399};
   const total=totals[qty]||0;
-  return {total:total,saved:0,qty:qty,rate:rates[qty]||0,delivery:0};
+  return {total:total,saved:0,qty:qty,rate:0,delivery:0};
 }
 function renderTotal(){
   const t=orderTotal();
@@ -1027,7 +1025,7 @@ function renderTotal(){
   if(t.qty==='1.5'){
     detail='1.5 kg — livraison incluse';
   }else{
-    detail=(T[curLang].f_detail||'{qty} kg × {rate} DH/kg').replace('{qty}',t.qty).replace('{rate}',t.rate)+' — Livraison gratuite';
+    detail=t.qty+' kg — Livraison gratuite';
   }
   document.getElementById('totalDetail').textContent=detail;
   totalSaveEl.hidden=true;

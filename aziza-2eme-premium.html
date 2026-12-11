@@ -1080,7 +1080,7 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
   const total=document.getElementById('totalValue').textContent;
   const val=parseFloat(String(total).replace(/[^0-9.]/g,''))||0;
   const params=new URLSearchParams({p:prodName,q:qty,t:total,n:name,ph:phone,c:city});
-  const SHEET_URL='https://script.google.com/macros/s/AKfycbwyTUKrM92ECg2a1Z_3JGowyutUuSo5mKzdwq0LHyektzKG4QmoeqirKdw5qX0rfiZg/exec';
+  const SHEET_URL='https://script.google.com/macros/s/AKfycby3rOQwtYIGTE0ubp-OHLREVZZWkVqd6WEGdeq5vQ3Snyw7STRE8nRoDkSE9WVYoKUh/exec';
   let iframe=document.getElementById('sheetFrame');
   if(!iframe){iframe=document.createElement('iframe');iframe.name='sheetFrame';iframe.id='sheetFrame';iframe.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;border:0';document.body.appendChild(iframe);}
   const f=document.createElement('form');

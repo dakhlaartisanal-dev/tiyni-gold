@@ -482,7 +482,7 @@ fbq('track', 'PageView');
         </div>
         <div class="tier-row">
           <div class="tier-name"><span data-i18n="az_t2">2ème qualité</span><small data-i18n="az_t2s">Excellente valeur</small></div>
-          <div class="tier-price" data-i18n="az_p2" style="text-align:right;font-size:.85rem;line-height:1.5">1 kg — 129 DH<br>3 kg — 350 DH<br>6 kg — 629 DH<br>9 kg — 899 DH</div>
+          <div class="tier-price" data-i18n="az_p2" style="text-align:right;font-size:.85rem;line-height:1.5">1.5 kg — 200 DH<br>3 kg — 350 DH<br>6 kg — 629 DH<br>9 kg — 899 DH</div>
         </div>
         <a href="#order" class="btn btn-resa btn-sm" style="margin-top:16px" data-i18n="az_btn">🔥 Réserver ma commande</a>
       </div>
@@ -598,7 +598,7 @@ fr:{
   prod_sub:"Quatre variétés, une même exigence : le naturel absolu de l'oasis.",
   az_flash:"⚡ RÉSERVATION OUVERTE",az_title:"Dattes Aziza",
   az_note:'📅 <b>Récolte : fin septembre.</b> Traitement spécial et quantité très limitée. <b>90% de la récolte est déjà réservée</b> par nos clients fidèles chaque année. Réservez dès maintenant pour ne rien manquer — surtout la première qualité.',
-  az_t1:"1ère qualité",az_t1s:"La plus rare, grain par grain",az_p1:"1 kg — 300 DH | 2 kg — 500 DH | 3 kg — 750 DH | 6 kg — 1450 DH",az_p2:"1 kg — 129 DH | 3 kg — 350 DH | 6 kg — 629 DH | 9 kg — 899 DH",
+  az_t1:"1ère qualité",az_t1s:"La plus rare, grain par grain",az_p1:"1 kg — 300 DH | 2 kg — 500 DH | 3 kg — 750 DH | 6 kg — 1450 DH",az_p2:"1.5 kg — 200 DH | 3 kg — 350 DH | 6 kg — 629 DH | 9 kg — 899 DH",
   az_t2:"2ème qualité",az_t2s:"Excellente valeur",
   az_q1:"1ère qualité",az_q2:"2ème qualité",
   kg:"DH/kg",kg2:"DH/kg",
@@ -692,7 +692,7 @@ ar:{
   prod_sub:"أربعة أصناف، ومتطلب واحد: الطبيعة المطلقة للواحة.",
   az_flash:"⚡ الحجز مفتوح",az_title:"تمور أزيزا",
   az_note:'📅 <b>الحصاد: نهاية شتنبر.</b> معالجة خاصة وكمية محدودة جداً. <b>90% من المحصول محجوز مسبقاً</b> من طرف زبنائنا الوفيين كل سنة. احجز من الآن حتى لا يفوتك — خاصة الجودة الأولى.',
-  az_t1:"الجودة الأولى",az_t1s:"الأندر، حبة بحبة",az_p1:"1 كغ — 300 درهم | 2 كغ — 500 درهم | 3 كغ — 750 درهم | 6 كغ — 1450 درهم",az_p2:"1 كغ — 129 درهم | 3 كغ — 350 درهم | 6 كغ — 629 درهم | 9 كغ — 899 درهم",
+  az_t1:"الجودة الأولى",az_t1s:"الأندر، حبة بحبة",az_p1:"1 كغ — 300 درهم | 2 كغ — 500 درهم | 3 كغ — 750 درهم | 6 كغ — 1450 درهم",az_p2:"1.5 كغ — 200 درهم | 3 كغ — 350 درهم | 6 كغ — 629 درهم | 9 كغ — 899 درهم",
   az_t2:"الجودة الثانية",az_t2s:"قيمة ممتازة",
   az_q1:"الجودة الأولى",az_q2:"الجودة الثانية",
   kg:"درهم/كيلو",kg2:"درهم/كيلو",
@@ -1022,7 +1022,7 @@ const prodSel=document.getElementById('product'),qtySel=document.getElementById(
 function updateQtyOptions(){
   const tier=prodSel.options[prodSel.selectedIndex].dataset.tier;
   const opts1=[{v:1,t:'1 kg — 300 DH (livraison incluse)'},{v:2,t:'2 kg — 500 DH | Livraison offerte'},{v:3,t:'3 kg — 750 DH | Livraison offerte'},{v:6,t:'6 kg — 1450 DH | Livraison offerte'}];
-  const opts2=[{v:'1',t:'1 kg — 129 DH (livraison incluse)'},{v:'3',t:'3 kg — 350 DH | Livraison offerte'},{v:'6',t:'6 kg — 629 DH | Livraison offerte'},{v:'9',t:'9 kg — 899 DH | Livraison offerte'}];
+  const opts2=[{v:'1.5',t:'1.5 kg — 200 DH (livraison incluse)'},{v:'3',t:'3 kg — 350 DH | Livraison offerte'},{v:'6',t:'6 kg — 629 DH | Livraison offerte'},{v:'9',t:'9 kg — 899 DH | Livraison offerte'}];
   const opts=tier==='1'?opts1:opts2;
   qtySel.innerHTML=opts.map(o=>'<option value="'+o.v+'">'+o.t+'</option>').join('');
 }
@@ -1030,7 +1030,7 @@ function orderTotal(){
   const tier=prodSel.options[prodSel.selectedIndex].dataset.tier;
   const qty=qtySel.value;
   const totals1={1:300,2:500,3:750,6:1450};
-  const totals2={'1':129,'3':350,'6':629,'9':899};
+  const totals2={'1.5':200,'3':350,'6':629,'9':899};
   const totals=tier==='1'?totals1:totals2;
   const total=totals[qty]||0;
   return {total:total,saved:0,qty:qty,rate:0};
@@ -1041,6 +1041,8 @@ function renderTotal(){
   let detail='';
   if(t.qty==='1'){
     detail='1 kg — livraison incluse';
+  }else if(t.qty==='1.5'){
+    detail='1.5 kg — livraison incluse';
   }else{
     detail=t.qty+' kg — Livraison offerte';
   }

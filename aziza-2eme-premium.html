@@ -1077,7 +1077,7 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
     alert(dup[lang]||dup.fr);return;
   }
   const submitBtn=e.target.querySelector('button[type="submit"],button');
-  if(submitBtn){submitBtn.disabled=true;submitBtn.style.opacity='.6';submitBtn.textContent='⏳ Envoi en cours...';}
+  if(submitBtn){submitBtn.disabled=true;submitBtn.style.opacity='.6';const _lb={fr:'⏳ Envoi en cours…',ar:'⏳ جاري الإرسال…',en:'⏳ Sending…',es:'⏳ Enviando…'};submitBtn.textContent=_lb[lang]||_lb.fr;}
   const qty=document.getElementById('qty').value;
   const total=document.getElementById('totalValue').textContent;
   const prodSheet=(qty==='duo')?'DUO 1.5 kg Assiane + 1.5 kg Aziza 2ème Premium':prodName;
@@ -1125,7 +1125,10 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
   try{ttq.track('AddToCart',{value:val,currency:'MAD',content_name:prodName,content_id:'aziza2eme-001'});}catch(err){}
   try{ttq.track('InitiateCheckout',{value:val,currency:'MAD',content_name:prodName,content_id:'aziza2eme-001'});}catch(err){}
   try{ttq.track('SubmitForm',{value:val,currency:'MAD',content_name:prodName,content_id:'aziza2eme-001'});}catch(err){}
-  setTimeout(function(){window.onbeforeunload=null;window.location.href='merci.html?'+params.toString();},8000);
+  let __rd=false;const __go=function(){if(__rd)return;__rd=true;window.onbeforeunload=null;window.location.href='merci.html?'+params.toString();};
+  const __t0=Date.now();
+  iframe.addEventListener('load',function(){if(Date.now()-__t0<1500){return;}setTimeout(__go,500);});
+  setTimeout(__go,8000);
 });
 </script>
 </body><script>(function(){if(location.hash==='#order'){setTimeout(function(){var el=document.getElementById('order');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},400);}})();</script>
